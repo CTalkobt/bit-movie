@@ -12,6 +12,19 @@ starts to type `SCRATCH "BI`, then thinks better of it.
 
 The only words on screen are the ones the computer itself would print.
 
+## Screenshots
+
+|   |   |   |
+|:-:|:-:|:-:|
+| <img src="docs/screenshots/0-title.png" width="260" alt="Title"> | <img src="docs/screenshots/1-boot.png" width="260" alt="Boot"> | <img src="docs/screenshots/2-platter.png" width="260" alt="The Platter"> |
+| *Title* | *Boot* | *The Platter* |
+| <img src="docs/screenshots/3-birth.png" width="260" alt="Birth"> | <img src="docs/screenshots/4-neighbours.png" width="260" alt="Neighbours"> | <img src="docs/screenshots/5-rush-hour.png" width="260" alt="Rush Hour"> |
+| *Birth* | *Neighbours* | *Rush Hour* |
+| <img src="docs/screenshots/6-full.png" width="260" alt="Full"> | <img src="docs/screenshots/6b-disk-full.png" width="260" alt="DISK FULL"> | <img src="docs/screenshots/7-scratch.png" width="260" alt="Scratch"> |
+| *Full* | *DISK FULL* | *Scratch* |
+| <img src="docs/screenshots/8-rescue.png" width="260" alt="Rescue"> | <img src="docs/screenshots/9-new-home.png" width="260" alt="New Home"> |   |
+| *Rescue* | *New Home* |   |
+
 ## Build and run
 
 ```sh
