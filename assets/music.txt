@@ -1,0 +1,67 @@
+; music.txt — DISK FULL's music, tune45's text format (tools/gen_music.py makes
+; the show's data of it; `tune45 play assets/music.txt --tune bit` plays one).
+; All original. A tick an eighth note; four ticks a beat... two beats a half bar.
+; Each act's tune carries BIT's theme, changed with the act's mood.
+
+instrument box   tri   0a 00 0800 0 0      ; a music box: struck, dying away
+instrument pad   tri   49 00 0800 0 0      ; soft, low
+instrument bass  tri   08 00 0800 0 0
+instrument pluck pulse 08 00 0600 0 0      ; plucked, staccato
+instrument lead  pulse 0a 60 0400 0 1      ; held, a little reedy
+instrument hat   noise 00 00 0800 0 0      ; a tick
+instrument organ saw   2a 80 0800 0 1      ; harsh
+instrument hum   tri   8c a0 0800 0 1      ; the drive's: slow in, slow out
+
+; BIT's theme, C major, four bars of eight ticks; its chords C-G C-F F-G G-C
+pattern theme: c5:1 e5:1 g5:2 e5:1 c5:1 d5:2 | e5:1 g5:1 c6:2 b5:1 g5:1 a5:2 | g5:1 e5:1 f5:1 d5:1 e5:2 c5:2 | d5:1 b4:1 g4:2 c5:4
+pattern roots: c3:4 g2:4 | c3:4 f2:4 | f2:4 g2:4 | g2:4 c3:4
+pattern arp: c4:1 e4:1 g4:1 e4:1
+
+; ---- act 2, the platter: the drive spinning up, a low turning figure
+pattern turn: c3:2 g3:2 c4:2 g3:2
+tune platter 10 loop
+v1: @hum c2:16 ~:16
+v2: @pad *turn *turn *turn-2 *turn-2
+
+; ---- act 3, birth: the theme alone on the music box, then with its roots
+tune bit 9 loop
+v1: @box *theme | *theme
+v2: @bass r:32 | *roots
+
+; ---- act 4, neighbours: more voices, quicker
+tune busy 6 loop
+v1: @pluck *theme
+v2: @bass *roots
+v3: @box *arp *arp+7 | *arp *arp+5 | *arp+5 *arp+7 | *arp+7 *arp
+
+; ---- act 5, rush hour: the theme in A minor, driven, with a tick
+pattern rsh: a4:1 a4:1 c5:1 a4:1 e5:1 a4:1 d5:1 c5:1
+pattern rbs: a2:1 a3:1 a2:1 a3:1 a2:1 a3:1 a2:1 a3:1
+pattern hats: c7:1 r:1 c7:1 c7:1
+tune rush 4 loop
+v1: @lead *rsh *rsh *rsh-4 *rsh-2
+v2: @bass *rbs *rbs *rbs-4 *rbs-2
+v3: @hat *hats*8
+
+; ---- act 6, full: everything rising together, crushed into one chord
+tune full 8 once
+v1: @organ e5:4 f5:4 f#5:4 g5:4 g#5:4 a5:12
+v2: @organ a3:4 a#3:4 b3:4 c4:4 c#4:4 d#4:12
+v3: @organ e2:32
+
+; ---- act 7, scratch: the theme's first notes, slow, in minor, and alone
+tune alone 14 once
+v1: @box c5:2 eb5:2 g5:4 eb5:2 c5:2 d5:4 | r:8 | g4:8 ~:8 | r:24
+v2: @pad c3:16 | ab2:16 | g2:16 ~:8 | r:8
+
+; ---- act 8, rescue: the theme again, rising
+tune rescue 7 loop
+v1: @lead *theme | *theme+5
+v2: @bass *roots | *roots+5
+v3: @pluck *arp *arp+7 | *arp *arp+5 | *arp+5 *arp+7 | *arp+7 *arp | *arp+5 *arp+12 | *arp+5 *arp+10 | *arp+10 *arp+12 | *arp+12 *arp+5
+
+; ---- act 9, a new home: slow, warm, the theme and its echo an octave down; once
+tune home 14 once
+v1: @box *theme | c5:8 ~:8
+v2: @pad *theme-12 | c4:8 ~:8
+v3: @bass *roots | c2:8 ~:8

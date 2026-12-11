@@ -1,0 +1,74 @@
+; load.s45 — loading a file from disk (after Sleepless's)
+;
+; load_file loads the file named in load_name (load_len bytes, PETSCII)
+; into bank load_bank, at the address its first two bytes give (SETBNK,
+; SETNAM, SETLFS with secondary address 1, LOAD), from the drive the
+; program came from. ROM calls go through crt0's __rom_call. Called before
+; the show takes the machine (interrupts on, the KERNAL's).
+
+.cpu _45gs02
+.segmentOrder code, data, bss
+
+.global _load_file, _load_name, _load_len, _load_bank
+.extern ___cbm_target, __rom_call
+
+; the CPU stack's top: below the screen at $C000-$CFFF (video.c)
+.global __stack_top
+__stack_top = $BFFF
+
+.bss
+_load_name: .res 16
+_load_len:  .res 1
+_load_bank: .res 1
+
+.code
+
+; unsigned char load_file(void): 1 when the file is in
+proc _load_file
+    lda #$6B              ; SETBNK: A = the data's bank, X = the name's
+    sta ___cbm_target
+    lda #$FF
+    sta ___cbm_target+1
+    lda _load_bank
+    ldx #0
+    jsr __rom_call
+    lda #$BD              ; SETNAM: A = length, X/Y = the name
+    sta ___cbm_target
+    lda _load_len
+    ldx #<_load_name
+    ldy #>_load_name
+    jsr __rom_call
+    lda #$BA              ; SETLFS 0, the program's drive (8 if none), 1
+    sta ___cbm_target
+    ldx $00BA
+    cpx #8
+    bcs @dev
+    ldx #8
+@dev:
+    lda #0
+    ldy #1
+    jsr __rom_call
+    lda #$D5              ; LOAD to the file's own address
+    sta ___cbm_target
+    lda #0
+    ldx #0
+    ldy #0
+    jsr __rom_call
+    php
+    lda #$6B              ; SETBNK 0, 0 again
+    sta ___cbm_target
+    lda #$FF
+    sta ___cbm_target+1
+    lda #0
+    ldx #0
+    jsr __rom_call
+    plp
+    bcs @fail
+    lda #1
+    ldx #0
+    rts
+@fail:
+    lda #0
+    ldx #0
+    rts
+endproc
