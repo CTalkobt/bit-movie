@@ -15,7 +15,7 @@ The only words on screen are the ones the computer itself would print.
 ## Build and run
 
 ```sh
-make            # build/diskfull.d81: BIT (the program, first on the disk), BIT.OV1 (the acts) and BITDATA1-3
+make            # build/bitmovie.d81: BIT (the program, first on the disk), BIT.OV1 (the acts) and BITDATA1-3
 make run        # build it and boot it in xemu-xmega65
 make act ACT=6  # a build that starts at act 6 (0-9; 0 is the title), in xemu
 make shot ACT=6 AT=300   # act 6's build held at frame 300, headless:
@@ -25,7 +25,7 @@ make music      # the tunes as WAVs: build/music/*.wav
 make clean
 ```
 
-On a MEGA65, copy `build/diskfull.d81` to the SD card, mount it and run the
+On a MEGA65, copy `build/bitmovie.d81` to the SD card, mount it and run the
 first program: `RUN "BIT"` (or SHIFT+RUN/STOP).
 
 **Keys:** SPACE skips to the next act. RUN/STOP ends the show and goes

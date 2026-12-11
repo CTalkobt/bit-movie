@@ -1,6 +1,6 @@
 # DISK FULL — a wordless story for the MEGA65 (cc45; DESIGN.md)
 #
-#   make              build/diskfull.d81: the program BIT (first on the disk)
+#   make              build/bitmovie.d81: the program BIT (first on the disk)
 #                     and its data, BITDATA1..n
 #   make run          build it and boot it in xemu-xmega65 (it runs BIT)
 #   make act ACT=n    a build that starts at act n (1-9), run in xemu
@@ -30,7 +30,7 @@ C_MODS  := main video sound term bit map inter title act1 act2 act3 act4 act5 ac
 OBJS    := $(C_MODS:%=$(BUILD)/%.o45) $(BUILD)/load.o45
 HEADERS := $(wildcard src/*.h) $(BUILD)/assets.h $(BUILD)/tunes.h
 TARGET  := $(BUILD)/bit.prg
-DISK    := $(BUILD)/diskfull.d81
+DISK    := $(BUILD)/bitmovie.d81
 TOOLS   := $(wildcard tools/*.py)
 
 .PHONY: all run act shot preview music clean
@@ -80,14 +80,14 @@ ACT  ?= 1
 
 act:
 	$(MAKE) BUILD=build/act$(ACT) DEFS=-DFIRST_ACT=$(ACT) all
-	$(XEMU) -8 $(abspath build/act$(ACT)/diskfull.d81) -autoload
+	$(XEMU) -8 $(abspath build/act$(ACT)/bitmovie.d81) -autoload
 
 AT   ?= 300
 SHOT := build/shot$(ACT)_$(AT)
 shot:
 	$(MAKE) BUILD=$(SHOT) DEFS="-DFIRST_ACT=$(ACT) -DFREEZE=$(AT)" all > /dev/null
 	mkdir -p build/shots
-	CAPTURE_DELAY=$$(( $(AT) / 50 + 4 )) $(PYTHON) tools/screenshot.py $(SHOT)/bit.prg $(abspath build/shots/act$(ACT)_$(AT).png) $(SHOT)/diskfull.d81
+	CAPTURE_DELAY=$$(( $(AT) / 50 + 4 )) $(PYTHON) tools/screenshot.py $(SHOT)/bit.prg $(abspath build/shots/act$(ACT)_$(AT).png) $(SHOT)/bitmovie.d81
 
 preview: | $(BUILD)
 	$(PYTHON) tools/gen_music.py $(BUILD)
